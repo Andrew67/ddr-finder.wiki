@@ -11,7 +11,7 @@ long (double): current user longitude
 ```
 Returns results within +/- 0.5 degrees of the given coordinates.
 
-Return values:
+Return values within items in JSON array:
 ```
 id (int): ZIv arcade location id (can be used to pull up the information page)
 name (string): name of arcade
@@ -36,7 +36,8 @@ longupper (double): upper longitude boundary of bounding box
 Where `abs(latupper - latlower) < 1` and `abs(longlower - longupper) < 1`.
 
 Returns results within the bounding box coordinates.
-Return values:
+
+Return values within items in JSON array:
 ```
 id (int): ZIv arcade location id (can be used to pull up the information page)
 name (string): name of arcade

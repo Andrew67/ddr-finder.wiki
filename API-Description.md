@@ -40,7 +40,7 @@ Each element contains the following fields:
 ```
 id (int): location id (can be used to pull up the information page with the fallback infoURL).
 src (string): shortname of data source.
-sid (int): id of the location in the source data (can be used to pull up information using infoURL).
+sid (string): id of the location in the source data (can be used to pull up information using infoURL).
 name (string): name of arcade.
 city (string): city of arcade (e.g. "Raleigh, NC" or "東京都"). Due to data source limitations, this field may be empty or represent a more vague area (such as a state or prefecture).
 lat (double): latitude of arcade.

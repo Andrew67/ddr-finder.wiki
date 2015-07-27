@@ -23,7 +23,7 @@ In box mode, `abs(latupper - latlower) < 1` and `abs(lnglower - lngupper) < 1` m
 Return value is a JSON structure, the top level is as follows:
 ```
 error (string, optional): only element present when HTTP status code is 4XX. Human-readable explanation of the error condition.
-sources (array, see below): array of metadata describing the sources used in the creation of the result.
+sources (object, see below): array of metadata describing the sources used in the creation of the result, keyed by shortname (e.g. "ziv, "navi", "fallback").
 locations (array, see below): array of arcade locations.
 ```
 #### Sources (JSON array) ####
@@ -31,8 +31,9 @@ Describes a data source. Use the special source "fallback" in case a piece of lo
 
 Each element contains the following fields:
 ```
-name (string): shortname of source (e.g. "ziv", "navi", or special source "fallback").
+name (string): title of source (e.g. "Zenius-I-vanisher.com", "ddr-navi.jp").
 infoURL (string): URL of info page for source. Special strings "${sid}" and "${id}" must be replaced with the value of "source_id" or "id" fields respectively to construct full URL for a location.
+mInfoURL (string): same as infoURL, but for mobile devices.
 hasDDR (boolean): true/false, whether the data source contained enough information to determine a meaningful value for the "hasDDR" field.
 ```
 #### Locations (JSON array) ####

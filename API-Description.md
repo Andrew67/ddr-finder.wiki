@@ -5,50 +5,45 @@ All below descriptions are GET requests to locator.php with the given parameters
 Use when you want data from a different source than ZIv. v2 output is not compatible with v1 clients, as the base JSON is an object containing metadata.
 
 ### Input parameters ###
-```
-version (string): Must be set to "v2.0" to toggle this API version.
-datasrc* (string): comma-separated list of source aliases to request data from (currently valid are "ziv" and "navi"), or the value "all". The server is allowed to only return from the first item in the list. "all" is an alias for "ziv", in that case.
-lat (double): current user latitude. The presence of this field determines radius mode.
-lng (double): current user longitude. Required when lat is specified.
-latlower (double): lower latitude boundary of bounding box. Required for box mode if lat is not present.
-latupper (double): upper latitude boundary of bounding box. Required for box mode.
-lnglower (double): lower latitude boundary of bounding box. Required for box mode.
-lngupper (double): upper longitude boundary of bounding box. Required for box mode.
-```
+* version (string): Must be set to "v2.0" to toggle this API version.
+* datasrc* (string): comma-separated list of source aliases to request data from (currently valid are "ziv" and "navi"), or the value "all". The server is allowed to only return from the first item in the list. "all" is an alias for "ziv", in that case.
+* lat (double): current user latitude. The presence of this field determines radius mode.
+* lng (double): current user longitude. Required when lat is specified.
+* latlower (double): lower latitude boundary of bounding box. Required for box mode if lat is not present.
+* latupper (double): upper latitude boundary of bounding box. Required for box mode.
+* lnglower (double): lower latitude boundary of bounding box. Required for box mode.
+* lngupper (double): upper longitude boundary of bounding box. Required for box mode.
+
 `*` This value can be provided either via a cookie or a GET parameter. GET value takes priority over cookie.
 
 In box mode, `abs(latupper - latlower) < 1` and `abs(lnglower - lngupper) < 1` must hold true.
 
 ### Return value ###
 Return value is a JSON structure, the top level is as follows:
-```
-error (string, optional): only element present when HTTP status code is 4XX. Human-readable explanation of the error condition.
-sources (object, see below): array of metadata describing the sources used in the creation of the result, keyed by shortname (e.g. "ziv, "navi", "fallback").
-locations (array, see below): array of arcade locations.
-```
+* error (string, optional): only element present when HTTP status code is 4XX. Human-readable explanation of * the error condition.
+* sources (object, see below): array of metadata describing the sources used in the creation of the result, * keyed by shortname (e.g. "ziv, "navi", "fallback").
+* locations (array, see below): array of arcade locations.
+
 #### Sources (JSON array) ####
 Describes a data source. Use the special source "fallback" in case a piece of location data contains a source type that is not part of this array.
 
 Each element contains the following fields:
-```
-name (string): title of source (e.g. "Zenius-I-vanisher.com", "ddr-navi.jp").
-infoURL (string): URL of info page for source. Special strings "${sid}" and "${id}" must be replaced with the value of "source_id" or "id" fields respectively to construct full URL for a location.
-mInfoURL (string): same as infoURL, but for mobile devices.
-hasDDR (boolean): true/false, whether the data source contained enough information to determine a meaningful value for the "hasDDR" field.
-```
+* name (string): title of source (e.g. "Zenius-I-vanisher.com", "ddr-navi.jp").
+* infoURL (string): URL of info page for source. Special strings "${sid}" and "${id}" must be replaced with the value of "source_id" or "id" fields respectively to construct full URL for a location.
+* mInfoURL (string): same as infoURL, but for mobile devices.
+* hasDDR (boolean): true/false, whether the data source contained enough information to determine a meaningful value for the "hasDDR" field.
+
 #### Locations (JSON array) ####
 Each element contains the following fields:
-```
-id (int): location id (can be used to pull up the information page with the fallback infoURL).
-src (string): shortname of data source.
-sid (string): id of the location in the source data (can be used to pull up information using infoURL).
-name (string): name of arcade.
-city (string): city of arcade (e.g. "Raleigh, NC" or "東京都"). Due to data source limitations, this field may be empty or represent a more vague area (such as a state or prefecture).
-lat (double): latitude of arcade.
-lng (double): longitude of arcade.
-hasDDR (boolean, optional): 0 for false, 1 for true, whether the arcade contains dance games (DDR/ITG/PIU). Due to data source limitations, this field may not provide a meaningful value.
+* id (int): location id (can be used to pull up the information page with the fallback infoURL).
+* src (string): shortname of data source.
+* sid (string): id of the location in the source data (can be used to pull up information using infoURL).
+* name (string): name of arcade.
+* city (string): city of arcade (e.g. "Raleigh, NC" or "東京都"). Due to data source limitations, this field may be empty or represent a more vague area (such as a state or prefecture).
+* lat (double): latitude of arcade.
+* lng (double): longitude of arcade.
+* hasDDR (boolean, optional): 0 for false, 1 for true, whether the arcade contains dance games (DDR/ITG/PIU). Due to data source limitations, this field may not provide a meaningful value.
 distance (double, optional): distance in km from input coordinates to arcade location coordinates. Present only when the request was made in radius mode.
-```
 
 ## v1.1 (radius mode) ##
 Use when what you have is the user's current location.

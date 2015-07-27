@@ -20,8 +20,8 @@ In box mode, `abs(latupper - latlower) < 1` and `abs(lnglower - lngupper) < 1` m
 
 ### Return value ###
 Return value is a JSON structure, the top level is as follows:
-* error (string, optional): only element present when HTTP status code is 4XX. Human-readable explanation of * the error condition.
-* sources (object, see below): array of metadata describing the sources used in the creation of the result, * keyed by shortname (e.g. "ziv, "navi", "fallback").
+* error (string, optional): only element present when HTTP status code is 4XX. Human-readable explanation of the error condition.
+* sources (object, see below): array of metadata describing the sources used in the creation of the result, keyed by shortname (e.g. "ziv, "navi", "fallback").
 * locations (array, see below): array of arcade locations.
 
 #### Sources (JSON array) ####

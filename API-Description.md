@@ -6,7 +6,8 @@ Use when you want data from a different source than ZIv. v2 output is not compat
 
 ### Input parameters ###
 * version (string): Must be set to "v2.0" to toggle this API version.
-* datasrc* (string): comma-separated list of source aliases to request data from (currently valid are "ziv" and "navi"), or the value "all". The server is allowed to only return from the first item in the list. "all" is an alias for "ziv", in that case.
+* dump (int, unix timestamp, optional): when this field is present, all the below fields are ignored. Requests a dump of all data updated after the given timestamp. Use 0 to catch all data. The server is not required to implement this and may throw an error instead.
+* datasrc* (string): comma-separated list of source aliases to request data from (currently valid are "ziv" and "navi"), or the catch-all value "all".
 * lat (double): current user latitude. The presence of this field determines radius mode.
 * lng (double): current user longitude. Required when lat is specified.
 * latlower (double): lower latitude boundary of bounding box. Required for box mode if lat is not present.
@@ -16,11 +17,17 @@ Use when you want data from a different source than ZIv. v2 output is not compat
 
 `*` This value can be provided either via a cookie or a GET parameter. GET value takes priority over cookie.
 
-In box mode, `abs(latupper - latlower) < 1` and `abs(lnglower - lngupper) < 1` must hold true.
+In box mode, server is allowed to, but not required to, throw an error when `abs(latupper - latlower) < 1` and `abs(lnglower - lngupper) < 1` does not hold true.
 
 ### Return value ###
 Return value is a JSON structure, the top level is as follows:
-* error (string, optional): only element present when HTTP status code is 4XX. Human-readable explanation of the error condition.
+* error (string, optional): only present when HTTP status code is 4XX. Human-readable explanation of the error condition.
+* errorCode (int, optional): only present when HTTP status code is 4XX. Codes:
+ * 1: server does not support API v2.0.
+ * 2: a required field is missing.
+ * 3: invalid data source specified. Server may choose to silently ignore invalid data sources instead.
+ * 4: server does not allow use of "dump" flag.
+ * 5: server does not allow "oversized box".
 * sources (object, see below): array of metadata describing the sources used in the creation of the result, keyed by shortname (e.g. "ziv, "navi", "fallback").
 * locations (array, see below): array of arcade locations.
 

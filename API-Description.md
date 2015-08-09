@@ -5,7 +5,7 @@ All below descriptions are GET requests to locator.php with the given parameters
 Use when you want data from a different source than ZIv. v2 output is not compatible with v1 clients, as the base JSON is an object containing metadata.
 
 ### Input parameters ###
-* version (string): Must be set to "v2.0" to toggle this API version.
+* version (int): Must be set to 20 to toggle this API version.
 * dump (int, unix timestamp, optional): when this field is present, all the below fields are ignored. Requests a dump of all data updated after the given timestamp. Use 0 to catch all data. The server is not required to implement this and may throw an error instead.
 * datasrc* (string): comma-separated list of source aliases to request data from (currently valid are "ziv" and "navi"), or the catch-all value "all".
 * lat (double): current user latitude. The presence of this field determines radius mode.

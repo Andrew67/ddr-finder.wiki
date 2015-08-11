@@ -28,6 +28,8 @@ Return value is a JSON structure, the top level is as follows:
  * 3: invalid data source specified. Server may choose to silently ignore invalid data sources instead.
  * 4: server does not allow use of "dump" flag.
  * 5: server does not allow "oversized box".
+ * 6: client API version is not supported (for example, a 3.0 server doesn't support 2.0 clients).
+ * 7: client is making too many consecutive requests; temporarily blocked ("enhance your calm").
 * sources (object, see below): array of metadata describing the sources used in the creation of the result, keyed by shortname (e.g. "ziv, "navi", "fallback").
 * locations (array, see below): array of arcade locations.
 

@@ -24,11 +24,11 @@ Return value is a JSON structure, the top level is as follows:
 * error (string, optional): only present when HTTP status code is 4XX. Human-readable explanation of the error condition.
 * errorCode (int, optional): only present when HTTP status code is 4XX. Codes:
  * 1: client API version is not supported (for example, a 3.0 server doesn't support 2.0 clients).
- * 2: a required field is missing.
- * 3: invalid data source specified. Server may choose to silently ignore invalid data sources instead.
- * 4: server does not allow use of "dump" flag.
- * 5: server does not allow "oversized box".
- * 7: client is making too many consecutive requests; temporarily blocked ("enhance your calm").
+ * 20: a required field is missing.
+ * 21: invalid data source specified. Server may choose to silently ignore invalid data sources instead.
+ * 22: server does not allow use of "dump" flag.
+ * 23: server does not allow "oversized box".
+ * 42: client is making too many consecutive requests; temporarily blocked ("enhance your calm").
 * sources (object, see below): array of metadata describing the sources used in the creation of the result, keyed by shortname (e.g. "ziv, "navi", "fallback").
 * locations (array, see below): array of arcade locations.
 

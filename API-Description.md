@@ -51,7 +51,7 @@ Each element contains the following fields:
 * lat (double): latitude of arcade.
 * lng (double): longitude of arcade.
 * hasDDR (boolean, optional): 0 for false, 1 for true, whether the arcade contains dance games (DDR/ITG/PIU). Due to data source limitations, this field may not provide a meaningful value.
-distance (double, optional): distance in km from input coordinates to arcade location coordinates. Present only when the request was made in radius mode.
+* distance (double, optional): distance in km from input coordinates to arcade location coordinates. Present only when the request was made in radius mode.
 
 ## v1.1 (radius mode) ##
 Use when what you have is the user's current location.

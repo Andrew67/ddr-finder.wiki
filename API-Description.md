@@ -1,16 +1,15 @@
 # locator.php #
-All below descriptions are GET requests to locator.php with the given parameters, and JSON is returned as defined. Technically they're all returned as JSON strings since the PDO driver in PHP returns all results as strings by default. v1 APIs will only return ZIv-sourced data, while v2 will provide more options.
+All below descriptions are GET requests to locator.php with the given parameters, and JSON is returned as defined. Technically they're all returned as JSON strings since the PDO driver in PHP returns all results as strings by default. v1 APIs will only return ZIv-sourced data, while v2 will provide more options. v3 makes a breaking change to more easily support deserialization of data source information through libraries such as Gson.
 
-## v2.1 (sources as array mode) ##
+## v3.0 (sources as array mode) ##
 Created to allow Gson and similar libraries to be used for API clients.
 Input/output is the same as v2.0, with the following additions/modifications:
 
 ### Input parameters ###
 * version (int): Must be set to 30 to toggle this API version.
-* gson (int): When set to 1, sources changes from object keyed by shortName to array, and source objects contain a shortName field, which was previously the key.
 
 ### Return value ###
-* sources (array, see below): array of metadata describing the sources used in the creation of the result.
+* sources (**array**, see below): array of metadata describing the sources used in the creation of the result.
 
 #### Sources (JSON array) ####
 * shortName (string): id of source (e.g. "ziv", "navi", "fallback").

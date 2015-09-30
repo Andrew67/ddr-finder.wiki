@@ -1,6 +1,20 @@
 # locator.php #
 All below descriptions are GET requests to locator.php with the given parameters, and JSON is returned as defined. Technically they're all returned as JSON strings since the PDO driver in PHP returns all results as strings by default. v1 APIs will only return ZIv-sourced data, while v2 will provide more options.
 
+## v2.1 (sources as array mode) ##
+Created to allow Gson and similar libraries to be used for API clients.
+Input/output is the same as v2.0, with the following additions/modifications:
+
+### Input parameters ###
+* version (int): Must be set to 30 to toggle this API version.
+* gson (int): When set to 1, sources changes from object keyed by shortName to array, and source objects contain a shortName field, which was previously the key.
+
+### Return value ###
+* sources (array, see below): array of metadata describing the sources used in the creation of the result.
+
+#### Sources (JSON array) ####
+* shortName (string): id of source (e.g. "ziv", "navi", "fallback").
+
 ## v2.0 (multi-source mode) ##
 Use when you want data from a different source than ZIv. v2 output is not compatible with v1 clients, as the base JSON is an object containing metadata.
 
@@ -29,10 +43,10 @@ Return value is a JSON structure, the top level is as follows:
  * 22: server does not allow use of "dump" flag.
  * 23: server does not allow "oversized box".
  * 42: client is making too many consecutive requests; temporarily blocked ("enhance your calm").
-* sources (object, see below): array of metadata describing the sources used in the creation of the result, keyed by shortname (e.g. "ziv, "navi", "fallback").
+* sources (object, see below): array of metadata describing the sources used in the creation of the result, keyed by shortName (e.g. "ziv, "navi", "fallback").
 * locations (array, see below): array of arcade locations.
 
-#### Sources (JSON array) ####
+#### Sources (JSON object, keyed by shortName) ####
 Describes a data source. Use the special source "fallback" in case a piece of location data contains a source type that is not part of this array.
 
 Each element contains the following fields:

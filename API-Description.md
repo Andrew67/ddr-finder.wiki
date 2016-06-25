@@ -7,11 +7,11 @@ Adds new features to facilitate clients that want to sync using the "dump" comma
 ### Input parameters ###
 * version (int): Must be set to 31 to toggle this API version.
 * sourceformat (string, optional): "array"/"object", defaults to "array", determines the format of the sources output.
-* locationsformat (string, optional): "ddrfinder"/"geojson", defaults to "ddrfinder", determines the format of the locations output.
+* locationformat (string, optional): "ddrfinder"/"geojson", defaults to "ddrfinder", determines the format of the locations output.
 
 ### Return value ###
 * sources: When sourceformat is set to "array", the output matches v3.0 output. When it is set to "object", it matches v2.0 output (object keyed by shortName).
-* locations: When locationsformat is set to "ddrfinder", the output matches v2.0 (plus the addition below). When it is set to "geojson", this key is a proper GeoJSON data structure representing a FeatureCollection, and each location is a Feature, where every value that the "ddrfinder" format provides is provided in the "properties" object (except the coordinates). For example (note that lng goes before lat!):
+* locations: When locationformat is set to "ddrfinder", the output matches v2.0 (plus the addition below). When it is set to "geojson", this key is a proper GeoJSON data structure representing a FeatureCollection, and each location is a Feature, where every value that the "ddrfinder" format provides is provided in the "properties" object (except the coordinates). For example (note that lng goes before lat!):
 ```
 { "type": "FeatureCollection",
     "features": [

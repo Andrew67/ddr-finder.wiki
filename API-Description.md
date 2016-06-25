@@ -1,6 +1,35 @@
 # locator.php #
 All below descriptions are GET requests to locator.php with the given parameters, and JSON is returned as defined. Technically they're all returned as JSON strings since the PDO driver in PHP returns all results as strings by default. v1 APIs will only return ZIv-sourced data, while v2 will provide more options. v3 makes a breaking change to more easily support deserialization of data source information through libraries such as Gson.
 
+## v3.1 (sync support, sources fluidity, GeoJSON) ##
+Adds new features to facilitate clients that want to sync using the "dump" command, clients that prefer the v2.0 data source keying, and clients that have access to GeoJSON libraries. Input/output is the same as v2.0, with the following additions/modifications:
+
+### Input parameters ###
+* version (int): Must be set to 31 to toggle this API version.
+* sourceformat (string, optional): "array"/"object", defaults to "array", determines the format of the sources output.
+* locationsformat (string, optional): "ddrfinder"/"geojson", defaults to "ddrfinder", determines the format of the locations output.
+
+### Return value ###
+* sources: When sourceformat is set to "array", the output matches v3.0 output. When it is set to "object", it matches v2.0 output (object keyed by shortName).
+* locations: When locationsformat is set to "ddrfinder", the output matches v2.0 (plus the addition below). When it is set to "geojson", this key is a proper GeoJSON data structure representing a FeatureCollection, and each location is a Feature, where every value that the "ddrfinder" format provides is provided in the "properties" object (except the coordinates). For example (note that lng goes before lat!):
+```
+{ "type": "FeatureCollection",
+    "features": [
+      { "type": "Feature",
+        "geometry": {"type": "Point", "coordinates": [/*lng*/ 67.0, /*lat*/ 0.5]},
+        "properties": {
+            "name": "Jimmy's Arcade",
+            "id": 38,
+            /* ... */
+        }
+      }
+    ]
+}
+```
+#### Locations (JSON array) ####
+A new field is added to location objects:
+* deletionFlag (boolean, optional): appears only in "dump" mode, and when true is used to mean that the given entry represents that the entry with the given id has been removed from the database. Clients that use "dump" to sync should remove it from their cache. No other fields are guaranteed to be valid (not even src/sid). A client that calls itself API v3.1 compliant but does not intend to delete should take care to ignore entries that have this flag set to true.
+
 ## v3.0 (sources as array mode) ##
 Created to allow Gson and similar libraries to be used for API clients.
 Input/output is the same as v2.0, with the following additions/modifications:

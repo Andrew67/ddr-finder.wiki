@@ -1,6 +1,12 @@
 # locator.php #
 All below descriptions are GET requests to locator.php with the given parameters, and JSON is returned as defined. Technically they're all returned as JSON strings since the PDO driver in PHP returns all results as strings by default. v1 APIs will only return ZIv-sourced data, while v2 will provide more options. v3 makes a breaking change to more easily support deserialization of data source information through libraries such as Gson.
 
+## v3.x.1 / v2.0.1 / v1.x.1 (large data set support) ##
+Adds a version-independent optional flag that clients can set to say "I can gracefully handle more than 20 results in radius mode, and box mode results for an 'oversized' box". As clients get upgraded (pagination, pin consolidation), they can start setting this flag. The server implementation is free to refuse and return the usual "oversized box" error, so box mode clients must still be prepared to show the error. Original implementations count on the server implementing these restrictions. As various clients have sprung up and the results compress well, this has made less sense to keep as-is.
+
+### Input parameters ###
+* canHandleLargeDataset (optional): the mere presence of this field lets the server know it should feel free to send more than 20 results in radius mode, and big boxes in box mode. The absence of this field is the default legacy behavior of capping results/queries on the server side to make up for client side deficiencies.
+
 ## v3.1 (sync support, sources fluidity, GeoJSON) ##
 Adds new features to facilitate clients that want to sync using the "dump" command, clients that prefer the v2.0 data source keying, and clients that have access to GeoJSON libraries. Input/output is the same as v2.0, with the following additions/modifications:
 

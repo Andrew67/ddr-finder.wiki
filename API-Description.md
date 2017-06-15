@@ -34,7 +34,7 @@ Adds new features to facilitate clients that want to sync using the "dump" comma
 ```
 #### Locations (JSON array) ####
 A new field is added to location objects:
-* deletionFlag (boolean, optional): 0 for false, 1 for true; appears only in "dump" mode when the timestamp is not equal to 0, and when true is used to mean that the given entry represents that the entry with the given id has been removed from the database between the timestamp and now. Clients that use "dump" to sync should remove it from their cache. No other fields are guaranteed to be valid (not even src/sid). A client that calls itself API v3.1 compliant but does not intend to delete should take care to ignore entries that have this flag set to true.
+* deleted (boolean, optional): 0 for false, 1 for true; appears only in "dump" mode when the timestamp is not equal to 0, and when true is used to mean that the given entry represents that the entry with the given id has been removed from the database between the timestamp and now. Clients that use "dump" to sync should remove it from their cache. No other fields are guaranteed to be valid (not even src/sid). A client that calls itself API v3.1 compliant but does not intend to delete should take care to ignore entries that have this flag set to true.
 
 ## v3.0 (sources as array mode) ##
 Created to allow Gson and similar libraries to be used for API clients.

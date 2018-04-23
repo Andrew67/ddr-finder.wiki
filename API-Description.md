@@ -1,3 +1,5 @@
+(Moved to [docs](https://github.com/Andrew67/ddr-finder/tree/master/docs) folder under source control)
+
 # locator.php #
 All below descriptions are GET requests to locator.php with the given parameters, and JSON is returned as defined. Technically they're all returned as JSON strings since the PDO driver in PHP returns all results as strings by default. v1 APIs will only return ZIv-sourced data, while v2 will provide more options. v3 makes a breaking change to more easily support deserialization of data source information through libraries such as Gson.
 
